@@ -1,0 +1,29 @@
+@import "@fontsource-variable/inter";
+@import "@fontsource-variable/plus-jakarta-sans";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body { @apply bg-canvas text-ink-900 antialiased font-sans; }
+  h1, h2, h3, h4 { @apply font-display tracking-tight text-ink-900; }
+  ::selection { background: #D5F0E3; }
+  :focus-visible { @apply outline-none ring-2 ring-leaf-500 ring-offset-2 ring-offset-white; }
+}
+
+@layer components {
+  .container-page { @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8; }
+  .card { @apply rounded-2xl border border-ink-100 bg-white shadow-card; }
+  .skeleton { @apply relative overflow-hidden rounded-lg bg-ink-100/70; }
+  .skeleton::after { content: ""; @apply absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/60 to-transparent; animation: shimmer 1.4s infinite; }
+  .hero-grid {
+    background-image: radial-gradient(circle at 1px 1px, rgba(255,255,255,.07) 1px, transparent 0);
+    background-size: 22px 22px;
+  }
+}
+
+@media print {
+  header, footer, .no-print { display: none !important; }
+  body { background: white; }
+}
